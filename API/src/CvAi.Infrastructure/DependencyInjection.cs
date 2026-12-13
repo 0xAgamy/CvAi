@@ -2,6 +2,7 @@
 using CvAi.Application.Abstractions.Authentication;
 using CvAi.Application.Abstractions.Email;
 using CvAi.Application.Abstractions.Files;
+using CvAi.Application.Abstractions.Users;
 using CvAi.Application.Common.Settings;
 using CvAi.Infrastructure.Email.Services;
 using CvAi.Infrastructure.Identity;
@@ -94,6 +95,17 @@ public static class DependencyInjection
         services.AddScoped<IAuthenticationService, AuthenticationService>();
         services.AddScoped<IJwtTokenService, JwtTokenService>();
         services.AddScoped<IRefreshTokenService, RefreshTokenService>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// User settings: profile, profile image, password change and sessions.
+    /// </summary>
+    public static IServiceCollection AddUserProfileServices(
+        this IServiceCollection services)
+    {
+        services.AddScoped<IUserProfileService, UserProfileService>();
 
         return services;
     }

@@ -169,6 +169,9 @@ public sealed class AuthenticationService : IAuthenticationService
             AccessTokenExpiresAtUtc = accessToken.ExpiresAtUtc,
             RefreshToken = refreshToken.Token,
             RefreshTokenExpiresAtUtc = refreshToken.ExpiresAtUtc,
+            ProfileImageUrl = await _imageService.GetImageUrlAsync(
+                user.ProfileImageKey,
+                cancellationToken),
             Roles = roles.ToList()
         };
 
