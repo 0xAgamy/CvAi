@@ -30,6 +30,13 @@ export interface ILoginResponse {
   roles: string[];
 }
 
+export interface IRefreshTokenResponse {
+  accessToken: string;
+  accessTokenExpiresAtUtc: string;
+  refreshToken: string;
+  refreshTokenExpiresAtUtc: string;
+}
+
 export interface IRegisterResponse {
   email: string;
   otpExpiresAtUtc: string;
