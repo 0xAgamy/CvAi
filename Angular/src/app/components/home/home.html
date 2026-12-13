@@ -1,0 +1,48 @@
+<!-- Hero -->
+<section class="relative overflow-hidden">
+  <div class="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
+    <p class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700">
+      ✨ AI-powered CV optimization
+    </p>
+
+    <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-bold tracking-tight text-slate-900 sm:text-6xl">
+      Tailor your CV.
+      <span class="bg-linear-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">Land the interview.</span>
+    </h1>
+
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
+      CVPilot rewrites your resume for the job you actually want – keyword-aware,
+      ATS-friendly and a pleasure to read. Stop guessing what recruiters want.
+    </p>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        routerLink="/register"
+        class="w-full rounded-xl bg-brand-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:w-auto"
+      >
+        Get started – it's free
+      </a>
+      <a
+        routerLink="/about"
+        class="w-full rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-600 sm:w-auto"
+      >
+        Learn more
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6" aria-label="What CVPilot does">
+  <div class="grid gap-6 md:grid-cols-3">
+    @for (feature of features; track feature.title) {
+      <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-xl" aria-hidden="true">
+          {{ feature.icon }}
+        </div>
+        <h2 class="mt-4 text-lg font-semibold text-slate-900">{{ feature.title }}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ feature.description }}</p>
+      </article>
+    }
+  </div>
+</section>
