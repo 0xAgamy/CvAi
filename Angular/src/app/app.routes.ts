@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -24,6 +25,13 @@ export const routes: Routes = [
   {
     path: 'verify-email',
     loadComponent: () => import('./components/verify-email/verify-email').then((m) => m.VerifyEmail),
+  },
+  {
+    path: 'settings',
+    loadComponent: () =>
+      import('./components/settings/settings').then((m) => m.Settings),
+    title: 'Settings – CVPilot',
+    canActivate: [authGuard],
   },
   {
     path: '**',

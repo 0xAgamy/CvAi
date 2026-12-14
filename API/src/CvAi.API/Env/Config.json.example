@@ -66,6 +66,13 @@
     "FromEmail": "",
     "FromName": "",
     "EnableSsl": true
+  },
+  "Cors": {
+    "AllowedOrigins": [
+      "http://localhost:4200",
+      "https://cvaipilot.web.app",
+      "https://cvaipilot.firebaseapp.com"
+    ]
   }
 
 }

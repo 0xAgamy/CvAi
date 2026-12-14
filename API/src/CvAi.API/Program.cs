@@ -142,6 +142,31 @@ builder.Services
 // Controllers / Swagger / Error handling
 // ---------------------------------------------------------------
 builder.Services.AddControllers();
+
+// Angular (dev server and Firebase hosting) runs on a different origin.
+var corsOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>();
+
+if (corsOrigins is null || corsOrigins.Length == 0)
+{
+    corsOrigins =
+    [
+        "http://localhost:4200",
+        "https://cvaipilot.web.app",
+        "https://cvaipilot.firebaseapp.com"
+    ];
+}
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+        policy
+            .WithOrigins(corsOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
+
 builder.Services.AddProblemDetails();
 
 builder.Services.AddEndpointsApiExplorer();
@@ -172,6 +197,7 @@ builder.Services.AddJwtServices();
 builder.Services.AddEmailServices();
 builder.Services.AddRegistrationServices();
 builder.Services.AddPasswordResetServices();
+builder.Services.AddUserProfileServices();
 
 // ---------------------------------------------------------------
 // OTP / Pending Registration Settings
@@ -279,6 +305,7 @@ app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseCors();
 
 app.MapControllers();
 
