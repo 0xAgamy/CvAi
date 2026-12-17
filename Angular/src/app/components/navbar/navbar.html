@@ -1,49 +1,119 @@
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
   <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Main">
     <!-- Brand -->
-    <a routerLink="/" (click)="closeMenu()" class="flex items-center gap-2 text-lg font-bold tracking-tight">
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-xs font-black text-white">
+    <a routerLink="/" (click)="closeMenu(); closeProfileMenu()" class="flex items-center gap-2.5">
+      <span
+        class="grid size-9 place-items-center rounded-xl bg-linear-to-br from-brand-600 to-brand-500 text-xs font-black tracking-wide text-white shadow-sm shadow-brand-600/30"
+      >
         CV
       </span>
-      <span>CVPilot</span>
+      <span class="text-lg font-bold tracking-tight text-slate-900">
+        CV<span class="text-brand-600">Pilot</span>
+      </span>
     </a>
 
     <!-- Desktop links -->
-    <div class="hidden items-center gap-7 md:flex">
+    <div class="hidden items-center gap-1 md:flex">
       <a
         routerLink="/"
-        routerLinkActive="text-brand-600"
+        routerLinkActive="bg-brand-50 text-brand-700"
         [routerLinkActiveOptions]="{ exact: true }"
-        class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600"
+        class="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
       >
         Home
       </a>
       <a
         routerLink="/about"
-        routerLinkActive="text-brand-600"
-        class="text-sm font-medium text-slate-600 transition-colors hover:text-brand-600"
+        routerLinkActive="bg-brand-50 text-brand-700"
+        class="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
       >
         About
       </a>
+    </div>
 
+    <!-- Desktop account area -->
+    <div class="hidden items-center md:flex">
       @if (user(); as account) {
-        <span class="text-sm text-slate-700">
-          Hi, <span class="font-semibold">{{ account.name }}</span>
-        </span>
-        <button
-          type="button"
-          (click)="logout()"
-          class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
-        >
-          Log out
-        </button>
+        <div class="relative">
+          <button
+            type="button"
+            (click)="toggleProfileMenu()"
+            [attr.aria-expanded]="profileMenuOpen()"
+            aria-haspopup="menu"
+            class="flex items-center gap-2.5 rounded-full py-1 pr-2.5 pl-1 transition-colors hover:bg-slate-100"
+          >
+            @if (account.profileImageUrl; as avatarUrl) {
+              <img [src]="avatarUrl" alt="" class="size-9 rounded-full object-cover ring-1 ring-slate-200" />
+            } @else {
+              <span
+                class="grid size-9 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-700 ring-1 ring-brand-200/60"
+                aria-hidden="true"
+              >
+                {{ initialsFor(account.name) }}
+              </span>
+            }
+            <span class="max-w-28 truncate text-sm font-medium text-slate-700">{{ account.name }}</span>
+            <svg
+              class="size-4 text-slate-400 transition-transform duration-200"
+              [class.rotate-180]="profileMenuOpen()"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          @if (profileMenuOpen()) {
+            <div
+              role="menu"
+              class="absolute right-0 top-full mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/8"
+            >
+              <div class="border-b border-slate-100 px-3 pt-2 pb-3">
+                <p class="truncate text-sm font-semibold text-slate-900">{{ account.name }}</p>
+                <p class="mt-0.5 truncate text-xs text-slate-500">{{ account.email }}</p>
+              </div>
+
+              <a
+                routerLink="/settings"
+                role="menuitem"
+                (click)="closeProfileMenu()"
+                routerLinkActive="bg-brand-50 text-brand-700"
+                class="mt-1.5 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              >
+                <svg class="size-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592a1.125 1.125 0 0 1 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.49l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 0-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594a1.125 1.125 0 0 1-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 0-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.49l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+                Settings
+              </a>
+
+              <button
+                type="button"
+                role="menuitem"
+                (click)="logout()"
+                class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              >
+                <svg class="size-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                </svg>
+                Log out
+              </button>
+            </div>
+          }
+        </div>
       } @else {
-        <a routerLink="/login" class="rounded-lg px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100">
+        <a
+          routerLink="/login"
+          class="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+        >
           Log in
         </a>
         <a
           routerLink="/register"
-          class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
+          class="ml-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-brand-600/25 transition-colors hover:bg-brand-700"
         >
           Create account
         </a>
@@ -53,19 +123,18 @@
     <!-- Mobile menu toggle -->
     <button
       type="button"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 md:hidden"
       (click)="toggleMenu()"
       aria-controls="mobile-menu"
       [attr.aria-expanded]="menuOpen()"
-      aria-label="Toggle navigation menu"
+      class="grid size-10 place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 md:hidden"
     >
       @if (menuOpen()) {
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
         </svg>
       } @else {
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" />
+        <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
         </svg>
       }
     </button>
@@ -73,54 +142,88 @@
 
   <!-- Mobile links -->
   @if (menuOpen()) {
-    <div id="mobile-menu" class="space-y-1 border-t border-slate-200 px-4 py-3 md:hidden">
-      <a
-        routerLink="/"
-        routerLinkActive="bg-brand-50 text-brand-600"
-        [routerLinkActiveOptions]="{ exact: true }"
-        (click)="closeMenu()"
-        class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-      >
-        Home
-      </a>
-      <a
-        routerLink="/about"
-        routerLinkActive="bg-brand-50 text-brand-600"
-        (click)="closeMenu()"
-        class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
-      >
-        About
-      </a>
+    <div id="mobile-menu" class="border-t border-slate-200/70 px-4 pt-2 pb-4 md:hidden">
+      <div class="space-y-1">
+        <a
+          routerLink="/"
+          (click)="closeMenu()"
+          routerLinkActive="bg-brand-50 text-brand-700"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
+        >
+          Home
+        </a>
+        <a
+          routerLink="/about"
+          (click)="closeMenu()"
+          routerLinkActive="bg-brand-50 text-brand-700"
+          class="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
+        >
+          About
+        </a>
+      </div>
 
-      <div class="mt-3 grid gap-2 border-t border-slate-200 pt-3">
-        @if (user(); as account) {
-          <span class="px-3 py-2 text-sm text-slate-700">
-            Hi, <span class="font-semibold">{{ account.name }}</span>
-          </span>
+      @if (user(); as account) {
+        <div class="mt-3 space-y-1 border-t border-slate-100 pt-3">
+          <div class="flex items-center gap-3 px-3 py-2">
+            @if (account.profileImageUrl; as avatarUrl) {
+              <img [src]="avatarUrl" alt="" class="size-10 rounded-full object-cover ring-1 ring-slate-200" />
+            } @else {
+              <span
+                class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-bold text-brand-700 ring-1 ring-brand-200/60"
+                aria-hidden="true"
+              >
+                {{ initialsFor(account.name) }}
+              </span>
+            }
+            <span class="min-w-0">
+              <span class="block truncate text-sm font-semibold text-slate-900">{{ account.name }}</span>
+              <span class="block truncate text-xs text-slate-500">{{ account.email }}</span>
+            </span>
+          </div>
+
+          <a
+            routerLink="/settings"
+            (click)="closeMenu()"
+            routerLinkActive="bg-brand-50 text-brand-700"
+            class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
+          >
+            <svg class="size-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.592a1.125 1.125 0 0 1 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.49l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 0-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594a1.125 1.125 0 0 1-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 0-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.49l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+            </svg>
+            Settings
+          </a>
+
           <button
             type="button"
             (click)="logout()"
-            class="rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100"
+            class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
           >
+            <svg class="size-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+            </svg>
             Log out
           </button>
-        } @else {
+        </div>
+      } @else {
+        <div class="mt-3 flex gap-2 border-t border-slate-100 pt-3">
           <a
             routerLink="/login"
             (click)="closeMenu()"
-            class="rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-center text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
           >
             Log in
           </a>
           <a
             routerLink="/register"
             (click)="closeMenu()"
-            class="rounded-lg bg-brand-600 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-brand-700"
+            class="flex-1 rounded-xl bg-brand-600 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand-700"
           >
             Create account
           </a>
-        }
-      </div>
+        </div>
+      }
     </div>
   }
 </header>

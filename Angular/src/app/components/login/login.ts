@@ -9,7 +9,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { firstErrorMessage } from '../../utils/form-validation';
 
@@ -22,6 +22,7 @@ import { firstErrorMessage } from '../../utils/form-validation';
 export class Login {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly formBuilder = inject(NonNullableFormBuilder);
 
   readonly form = this.formBuilder.group({
@@ -56,7 +57,12 @@ export class Login {
 
     try {
       await this.authService.login(this.form.getRawValue());
-      await this.router.navigate(['/']);
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      const target =
+        returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//')
+          ? returnUrl
+          : '/';
+      await this.router.navigateByUrl(target);
     } catch (e) {
       this.error.set(e instanceof Error ? e.message : 'Login failed.');
     } finally {
