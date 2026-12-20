@@ -1,0 +1,11 @@
+services:
+  ai:
+    build: .
+    container_name: cvai-ai
+    # BASE_URL / MODEL_NAME / API_KEY are injected at runtime from .env;
+    # the file itself is excluded from the image via .dockerignore.
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
