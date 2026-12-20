@@ -67,6 +67,17 @@
     "FromName": "",
     "EnableSsl": true
   },
+  "AiService": {
+    "BaseUrl": "http://localhost:8000",
+    "TimeoutSeconds": 600,
+    "MaxCvFileSizeInBytes": 10485760,
+    "MaxJobDescriptionLength": 20000,
+    "AllowedExtensions": [
+      ".docx",
+      ".tex",
+      ".tax"
+    ]
+  },
   "Cors": {
     "AllowedOrigins": [
       "http://localhost:4200",

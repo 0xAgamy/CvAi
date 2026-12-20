@@ -1,9 +1,11 @@
 ﻿using Amazon.S3;
 using CvAi.Application.Abstractions.Authentication;
+using CvAi.Application.Abstractions.CvOptimization;
 using CvAi.Application.Abstractions.Email;
 using CvAi.Application.Abstractions.Files;
 using CvAi.Application.Abstractions.Users;
 using CvAi.Application.Common.Settings;
+using CvAi.Infrastructure.CvOptimization.Services;
 using CvAi.Infrastructure.Email.Services;
 using CvAi.Infrastructure.Identity;
 using CvAi.Infrastructure.Identity.Services;
@@ -106,6 +108,28 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddScoped<IUserProfileService, UserProfileService>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// CV optimization: forwards uploads to the Python AI service. The agent
+    /// workflow runs synchronously upstream and takes minutes, so the named
+    /// client gets the (long) configured timeout instead of the 100s default.
+    /// </summary>
+    public static IServiceCollection AddCvOptimizationServices(
+        this IServiceCollection services,
+        AiServiceSettings aiServiceSettings)
+    {
+        services.AddSingleton(aiServiceSettings);
+
+        services.AddHttpClient(CvOptimizationService.HttpClientName, client =>
+        {
+            client.BaseAddress = new Uri(aiServiceSettings.BaseUrl);
+            client.Timeout = TimeSpan.FromSeconds(aiServiceSettings.TimeoutSeconds);
+        });
+
+        services.AddScoped<ICvOptimizationService, CvOptimizationService>();
 
         return services;
     }
