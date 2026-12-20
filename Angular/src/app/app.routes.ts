@@ -27,6 +27,13 @@ export const routes: Routes = [
     loadComponent: () => import('./components/verify-email/verify-email').then((m) => m.VerifyEmail),
   },
   {
+    path: 'optimize',
+    loadComponent: () =>
+      import('./components/optimize/optimize').then((m) => m.Optimize),
+    title: 'Tailor your CV – CVPilot',
+    canActivate: [authGuard],
+  },
+  {
     path: 'settings',
     loadComponent: () =>
       import('./components/settings/settings').then((m) => m.Settings),

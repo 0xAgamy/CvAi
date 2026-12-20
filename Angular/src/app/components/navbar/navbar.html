@@ -29,6 +29,15 @@
       >
         About
       </a>
+      @if (user()) {
+        <a
+          routerLink="/optimize"
+          routerLinkActive="bg-brand-50 text-brand-700"
+          class="rounded-full px-3.5 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+        >
+          Optimize CV
+        </a>
+      }
     </div>
 
     <!-- Desktop account area -->
@@ -75,6 +84,16 @@
                 <p class="truncate text-sm font-semibold text-slate-900">{{ account.name }}</p>
                 <p class="mt-0.5 truncate text-xs text-slate-500">{{ account.email }}</p>
               </div>
+
+              <a
+                routerLink="/optimize"
+                role="menuitem"
+                (click)="closeProfileMenu()"
+                routerLinkActive="bg-brand-50 text-brand-700"
+                class="mt-1.5 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+              >
+                Optimize CV
+              </a>
 
               <a
                 routerLink="/settings"
@@ -161,6 +180,16 @@
         >
           About
         </a>
+        @if (user()) {
+          <a
+            routerLink="/optimize"
+            (click)="closeMenu()"
+            routerLinkActive="bg-brand-50 text-brand-700"
+            class="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100"
+          >
+            Optimize CV
+          </a>
+        }
       </div>
 
       @if (user(); as account) {

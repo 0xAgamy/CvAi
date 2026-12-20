@@ -16,12 +16,21 @@
     </p>
 
     <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-      <a
-        routerLink="/register"
-        class="w-full rounded-xl bg-brand-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:w-auto"
-      >
-        Get started – it's free
-      </a>
+      @if (user()) {
+        <a
+          routerLink="/optimize"
+          class="w-full rounded-xl bg-brand-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:w-auto"
+        >
+          Tailor my CV
+        </a>
+      } @else {
+        <a
+          routerLink="/register"
+          class="w-full rounded-xl bg-brand-600 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-700 sm:w-auto"
+        >
+          Get started – it's free
+        </a>
+      }
       <a
         routerLink="/about"
         class="w-full rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-600 sm:w-auto"
