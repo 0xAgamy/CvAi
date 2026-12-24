@@ -67,6 +67,20 @@ cp .env.example .env
 
 ```
 
+### Docker (recommended)
+
+Runs the FastAPI service (`POST /agent_call`) in a container on port 8000 —
+the URL the .NET API's `AiService:BaseUrl` setting expects by default.
+Requires `BASE_URL`, `MODEL_NAME`, and `API_KEY` in `.env` (injected into
+the container at runtime; never baked into the image).
+
+```bash
+docker compose up --build -d   # build + start (detached)
+docker compose logs -f         # follow logs
+curl http://localhost:8000/docs
+docker compose down            # stop
+```
+
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.

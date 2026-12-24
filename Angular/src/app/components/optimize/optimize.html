@@ -1,0 +1,385 @@
+<section class="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+  <!-- Header -->
+  <header class="text-center">
+    <p
+      class="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand-700 uppercase"
+    >
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z" />
+      </svg>
+      AI · Analyser / Optimizer / Critic
+    </p>
+    <h1 class="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+      Tailor your CV.
+      <span class="bg-linear-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">
+        Land the interview.
+      </span>
+    </h1>
+    <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
+      Upload your current CV and paste the job description. Our AI agents analyse the
+      fit, rewrite your CV for the role, and critique the result until it meets the bar.
+    </p>
+  </header>
+
+  @if (!result()) {
+    <!-- Steps -->
+    <ol class="mx-auto mt-10 flex max-w-xl items-start" aria-label="How it works">
+      <li class="flex flex-col items-center gap-2 text-center">
+        <span
+          class="grid size-9 place-items-center rounded-full text-sm font-bold transition-colors"
+          [class.bg-brand-600]="cvFile()"
+          [class.text-white]="cvFile()"
+          [class.ring-2]="!cvFile()"
+          [class.ring-brand-600]="!cvFile()"
+          [class.text-brand-700]="!cvFile()"
+          [class.bg-white]="!cvFile()"
+        >
+          @if (cvFile()) {
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          } @else {
+            1
+          }
+        </span>
+        <span class="text-xs font-semibold text-slate-700">Upload CV</span>
+      </li>
+      <li class="mx-2 mt-4.5 h-px flex-1 bg-slate-200" aria-hidden="true"></li>
+      <li class="flex flex-col items-center gap-2 text-center">
+        <span
+          class="grid size-9 place-items-center rounded-full text-sm font-bold transition-colors"
+          [class.bg-brand-600]="jobDescriptionLength() > 0"
+          [class.text-white]="jobDescriptionLength() > 0"
+          [class.ring-2]="jobDescriptionLength() === 0"
+          [class.ring-slate-300]="jobDescriptionLength() === 0"
+          [class.text-slate-400]="jobDescriptionLength() === 0"
+          [class.bg-white]="jobDescriptionLength() === 0"
+        >
+          @if (jobDescriptionLength() > 0) {
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          } @else {
+            2
+          }
+        </span>
+        <span class="text-xs font-semibold text-slate-700">Job description</span>
+      </li>
+      <li class="mx-2 mt-4.5 h-px flex-1 bg-slate-200" aria-hidden="true"></li>
+      <li class="flex flex-col items-center gap-2 text-center">
+        <span
+          class="grid size-9 place-items-center rounded-full text-sm font-bold transition-colors"
+          [class.bg-brand-600]="submitting()"
+          [class.text-white]="submitting()"
+          [class.ring-2]="!submitting()"
+          [class.ring-slate-300]="!submitting()"
+          [class.text-slate-400]="!submitting()"
+          [class.bg-white]="!submitting()"
+        >
+          3
+        </span>
+        <span class="text-xs font-semibold text-slate-700">Download result</span>
+      </li>
+    </ol>
+  }
+
+  @if (error(); as message) {
+    <div
+      role="alert"
+      class="mt-8 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3.5 animate-fade-up"
+    >
+      <svg class="mt-0.5 size-5 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01" />
+      </svg>
+      <p class="text-sm text-red-700">{{ message }}</p>
+    </div>
+  }
+
+  @if (!result()) {
+    <form [formGroup]="form" novalidate (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+      <!-- Upload -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">1</span>
+          <h2 class="text-base font-semibold text-slate-900">Upload your CV</h2>
+        </div>
+
+        @if (cvFile(); as file) {
+          <div class="mt-5 flex items-center gap-4 rounded-2xl border border-brand-200 bg-brand-50 px-5 py-4 animate-fade-up">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-brand-600 shadow-sm">
+              <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8" />
+              </svg>
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate text-sm font-semibold text-slate-900">{{ file.name }}</span>
+              <span class="mt-0.5 block text-xs text-slate-500">
+                {{ formatFileSize(file.size) }} ·
+                {{ file.name.split('.').pop()?.toUpperCase() }} · ready to optimize
+              </span>
+            </span>
+            <button
+              type="button"
+              (click)="removeFile()"
+              [disabled]="submitting()"
+              class="flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-brand-700 transition-colors hover:bg-brand-100 hover:text-brand-900 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Remove
+            </button>
+          </div>
+        } @else {
+          <label
+            for="cv-file"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+            class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 px-6 py-10 text-center transition-colors hover:border-brand-400 hover:bg-brand-50/60"
+            [class.border-brand-500]="dragOver()"
+            [class.bg-brand-50]="dragOver()"
+            [class.border-brand-400]="!dragOver()"
+          >
+            <span class="grid size-14 place-items-center rounded-full bg-brand-100 text-brand-600">
+              <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L8 8m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />
+              </svg>
+            </span>
+            <span class="mt-4 text-sm text-slate-600">
+              <span class="font-semibold text-slate-900">Drag &amp; drop your CV here</span>
+              or
+              <span class="font-semibold text-brand-700 underline underline-offset-2">browse files</span>
+            </span>
+            <span class="mt-1.5 text-xs text-slate-400">.docx · .tex · .tax — max 10 MB</span>
+            <input
+              id="cv-file"
+              type="file"
+              accept=".docx,.tex,.tax"
+              (change)="onFileSelected($event)"
+              [disabled]="submitting()"
+              class="sr-only"
+            />
+          </label>
+        }
+
+        @if (fileError(); as message) {
+          <p role="alert" class="mt-3 text-xs font-medium text-red-600">{{ message }}</p>
+        }
+      </div>
+
+      <!-- Job description -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white">2</span>
+          <h2 class="text-base font-semibold text-slate-900">Paste the job description</h2>
+        </div>
+        <p class="mt-2 text-sm text-slate-500">
+          The full posting works best — responsibilities, requirements, and any keywords
+          they screen for.
+        </p>
+
+        <textarea
+          id="job-description"
+          formControlName="jobDescription"
+          rows="12"
+          placeholder="Paste the full job description for the role you are applying for…"
+          class="mt-4 block w-full resize-y rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm leading-relaxed outline-none transition-colors placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500"
+          [class.border-red-400]="jobDescriptionMessage !== null"
+          [class.bg-red-50]="jobDescriptionMessage !== null"
+        ></textarea>
+
+        <div class="mt-2 flex items-center justify-between gap-3">
+          @if (jobDescriptionMessage; as message) {
+            <p role="alert" class="text-xs font-medium text-red-600">{{ message }}</p>
+          } @else {
+            <p class="text-xs text-slate-400">Tip: include the whole posting, not just the title.</p>
+          }
+          <p
+            class="shrink-0 text-xs text-slate-400 tabular-nums"
+            [class.font-semibold]="jobDescriptionLength() > 20000"
+            [class.text-red-600]="jobDescriptionLength() > 20000"
+          >
+            {{ formatCount(jobDescriptionLength()) }} / 20,000
+          </p>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        [disabled]="submitting()"
+        class="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-linear-to-r from-brand-600 to-brand-500 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-brand-600/25 transition-all hover:from-brand-700 hover:to-brand-600 disabled:cursor-not-allowed disabled:opacity-70"
+      >
+        @if (submitting()) {
+          <svg class="size-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25" />
+            <path d="M22 12a10 10 0 00-10-10v4a6 6 0 016 6h4z" fill="currentColor" opacity="0.85" />
+          </svg>
+          Optimizing your CV… {{ formatElapsed() }}
+        } @else {
+          <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z" />
+          </svg>
+          Tailor my CV
+        }
+      </button>
+
+      <p class="flex items-center justify-center gap-1.5 text-center text-xs text-slate-400">
+        <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path stroke-linecap="round" d="M7 11V7a5 5 0 0110 0v4" />
+        </svg>
+        Your CV is processed only for this optimization — never shared.
+      </p>
+    </form>
+
+    @if (submitting()) {
+      <div class="mt-6 rounded-2xl border border-brand-200 bg-brand-50/60 p-6 animate-fade-up sm:p-8" aria-live="polite">
+        <div class="flex items-center justify-between gap-3">
+          <p class="flex items-center gap-2.5 text-sm font-semibold text-brand-900">
+            <svg class="size-5 animate-spin text-brand-600" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25" />
+              <path d="M22 12a10 10 0 00-10-10v4a6 6 0 016 6h4z" fill="currentColor" opacity="0.85" />
+            </svg>
+            Our AI agents are working{{ '&hellip;' }}
+          </p>
+          <span class="text-sm font-semibold text-brand-700 tabular-nums">{{ formatElapsed() }}</span>
+        </div>
+
+        <div class="mt-4 h-2 overflow-hidden rounded-full bg-brand-100">
+          <div class="h-full w-1/3 rounded-full bg-linear-to-r from-brand-600 to-brand-400 animate-progress-slide"></div>
+        </div>
+
+        <ul class="mt-6 space-y-4">
+          <li class="flex gap-3">
+            <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-500 animate-pulse"></span>
+            <div>
+              <p class="text-sm font-medium text-slate-800">Analyzing the match</p>
+              <p class="text-xs text-slate-500">The Analyser compares your CV against every requirement in the posting.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-500 animate-pulse"></span>
+            <div>
+              <p class="text-sm font-medium text-slate-800">Rewriting for the role</p>
+              <p class="text-xs text-slate-500">The Optimizer rewrites and keyword-tunes your CV for this exact job.</p>
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-500 animate-pulse"></span>
+            <div>
+              <p class="text-sm font-medium text-slate-800">Critic review loop</p>
+              <p class="text-xs text-slate-500">The Critic scores the draft and sends it back until it clears the quality bar.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="mt-6 text-xs text-slate-400">Typically 10–60 seconds — please keep this tab open.</p>
+      </div>
+    }
+  } @else if (result(); as optimization) {
+    <div id="optimize-result" class="mt-10 space-y-6 animate-fade-up">
+      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-brand-600 bg-white p-6 shadow-sm sm:p-8">
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-600 text-white shadow-sm shadow-brand-600/30">
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">Your optimized CV is ready</h2>
+            <p class="text-sm text-slate-500">Tailored for your target role — download it and send it out.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-7 sm:flex-row sm:items-start">
+          @if (scorePercent(); as percent) {
+            <div class="relative mx-auto size-36 shrink-0 sm:mx-0">
+              <svg class="size-full -rotate-90" viewBox="0 0 84 84" aria-hidden="true">
+                <circle cx="42" cy="42" r="34" fill="none" stroke="#e2e8f0" stroke-width="8" />
+                <circle
+                  cx="42"
+                  cy="42"
+                  r="34"
+                  fill="none"
+                  stroke="#2563eb"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-dasharray="213.6"
+                  [attr.stroke-dashoffset]="scoreDashOffset()"
+                />
+              </svg>
+              <div class="absolute inset-0 grid place-items-center">
+                <div class="text-center">
+                  <p class="text-3xl font-bold text-slate-900">{{ percent }}%</p>
+                  <p class="mt-0.5 text-[11px] font-semibold tracking-wide text-slate-400 uppercase">Match score</p>
+                </div>
+              </div>
+            </div>
+          }
+
+          <div class="min-w-0 flex-1">
+            <h3 class="text-xs font-semibold tracking-wide text-slate-400 uppercase">What changed</h3>
+            <p class="mt-2 text-sm leading-relaxed whitespace-pre-line text-slate-600">
+              {{ optimization.optimizationSummary }}
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
+                {{ optimization.sourceFormat === 'latex' ? 'LaTeX' : 'Word' }}
+              </span>
+              <svg class="size-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+              </svg>
+              <span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-700">
+                {{ optimization.outputFormat === 'latex' ? 'LaTeX' : optimization.outputFormat }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            (click)="downloadResult()"
+            class="flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-brand-600 to-brand-500 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-600/25 transition-all hover:from-brand-700 hover:to-brand-600"
+          >
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Download optimized CV ({{ optimization.outputFormat === 'latex' ? '.tex' : '.txt' }})
+          </button>
+          <button
+            type="button"
+            (click)="optimizeAnother()"
+            class="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition-colors hover:border-brand-300 hover:text-brand-600"
+          >
+            <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
+            </svg>
+            Optimize another CV
+          </button>
+        </div>
+      </div>
+
+      @if (optimization.critiqueHistory) {
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <details class="group">
+            <summary
+              class="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-slate-900 [&::-webkit-details-marker]:hidden"
+            >
+              <svg class="size-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
+              Agent critiques during optimization
+            </summary>
+            <p class="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed whitespace-pre-line text-slate-600">
+              {{ optimization.critiqueHistory }}
+            </p>
+          </details>
+        </div>
+      }
+    </div>
+  }
+</section>
