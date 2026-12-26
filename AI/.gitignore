@@ -4,3 +4,4 @@ __pycache__
 files
 output
 .ruff_cache
+.venv
